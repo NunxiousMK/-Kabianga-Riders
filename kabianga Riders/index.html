@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kabianga Riders (UOK)</title>
+
+<style>
+
+/* =========================
+   WEBSITE THEME
+========================= */
+
+:root {
+    --green: #009b55;
+    --blue: #0878c9;
+    --dark: #061820;
+    --white: #ffffff;
+    --light: #eaf5f1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: #061820;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid var(--green);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--green);
+}
+
+.brand h2 {
+    font-size: 21px;
+    color: white;
+}
+
+.brand span {
+    color: #00c878;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00c878;
+}
+
+/* =========================
+   PAGE SETTINGS
+========================= */
+
+.page {
+    min-height: 92vh;
+    padding: 110px 8%;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    background-attachment: fixed;
+
+    position: relative;
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* CLEAR BACKGROUND OVERLAY */
+
+.page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 15, 25, 0.30);
+
+    pointer-events: none;
+}
+
+/* =========================
+   BACKGROUND PHOTOGRAPHS
+========================= */
+
+#home {
+    background-image: url("./pic/1.jpeg");
+}
+
+#about {
+    background-image: url("./pic/2.jpeg");
+}
+
+#events {
+    background-image: url("./pic/3.jpeg");
+}
+
+#gallery {
+    background-image: url("./pic/4.jpeg");
+}
+
+#contact {
+    background-image: url("./pic/5.jpeg");
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+}
+
+.content h1 {
+    font-size: 48px;
+    margin-bottom: 25px;
+    color: white;
+    text-shadow: 2px 2px 5px black;
+}
+
+.content h1 span {
+    color: #00d47c;
+}
+
+.content p {
+    font-size: 18px;
+    line-height: 1.8;
+    text-shadow: 1px 1px 4px black;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    margin-top: 25px;
+
+    background: var(--green);
+    color: white;
+
+    border: none;
+    border-radius: 6px;
+
+    font-weight: bold;
+    font-size: 15px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--blue);
+    transform: translateY(-3px);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-info {
+    margin-top: 35px;
+    padding: 30px;
+
+    background: rgba(0, 20, 30, 0.85);
+
+    border-left: 5px solid var(--green);
+    border-radius: 10px;
+}
+
+.about-info h2 {
+    color: #00d47c;
+    margin-bottom: 15px;
+}
+
+/* =========================
+   EVENTS
+========================= */
+
+.events-grid {
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.event-card {
+    padding: 28px;
+
+    background: rgba(0, 20, 30, 0.90);
+
+    border: 1px solid var(--green);
+    border-radius: 12px;
+
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.event-card h3 {
+    color: #00d47c;
+    margin-bottom: 15px;
+}
+
+.event-card p {
+    font-size: 16px;
+}
+
+/* =========================
+   GALLERY
+========================= */
+
+.upload-box {
+    margin-top: 30px;
+    padding: 30px;
+
+    background: rgba(0, 20, 30, 0.92);
+
+    border: 2px dashed var(--green);
+    border-radius: 12px;
+}
+
+.upload-box h2 {
+    color: #00d47c;
+    margin-bottom: 15px;
+}
+
+.upload-box input {
+    margin-top: 20px;
+    max-width: 100%;
+}
+
+.gallery-grid {
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.photo-card {
+    background: #061820;
+    border: 2px solid var(--green);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.photo-card button {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact-box {
+    margin-top: 30px;
+    padding: 35px;
+
+    background: rgba(0, 20, 30, 0.90);
+
+    border-top: 5px solid var(--green);
+    border-radius: 12px;
+}
+
+.contact-box h2 {
+    color: #00d47c;
+}
+
+.contact-box p {
+    margin-bottom: 12px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #041219;
+    padding: 30px;
+    text-align: center;
+
+    border-top: 3px solid var(--green);
+}
+
+footer span {
+    color: #00d47c;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media(max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .content h1 {
+        font-size: 34px;
+    }
+
+    .page {
+        padding: 80px 6%;
+        background-attachment: scroll;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="brand">
+
+        <img src="./pic/logo.jpeg"
+             alt="Kabianga Riders Logo">
+
+        <h2>
+            KABIANGA <span>RIDERS</span>
+        </h2>
+
+    </div>
+
+    <nav>
+
+        <a href="#home"
+           onclick="showPage('home')">Home</a>
+
+        <a href="#about"
+           onclick="showPage('about')">About</a>
+
+        <a href="#events"
+           onclick="showPage('events')">Events</a>
+
+        <a href="#gallery"
+           onclick="showPage('gallery')">Gallery</a>
+
+        <a href="#contact"
+           onclick="showPage('contact')">Contact</a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HOME PAGE
+========================= -->
+
+<section id="home" class="page active">
+
+    <div class="content">
+
+        <h1>
+            WELCOME TO
+            <span>KABIANGA RIDERS</span>
+        </h1>
+
+        <p>
+            The home of cycling, adventure, friendship
+            and unforgettable experiences at the
+            University of Kabianga.
+        </p>
+
+        <br>
+
+        <p>
+            Ride Together. Explore Together.
+            Build Memories Together.
+        </p>
+
+        <button class="btn"
+                onclick="showPage('about')">
+
+            DISCOVER OUR COMMUNITY
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT PAGE
+========================= -->
+
+<section id="about" class="page">
+
+    <div class="content">
+
+        <h1>
+            ABOUT <span>US</span>
+        </h1>
+
+        <p>
+            Kabianga Riders (UOK) is a cycling community
+            bringing together passionate cyclists and
+            cycling enthusiasts at the University of Kabianga.
+        </p>
+
+        <div class="about-info">
+
+            <h2>OUR MISSION</h2>
+
+            <p>
+                To promote cycling, teamwork, friendship,
+                healthy lifestyles and community participation
+                through exciting cycling activities.
+            </p>
+
+            <br>
+
+            <h2>OUR ACTIVITIES</h2>
+
+            <p>
+                • Cycling competitions
+                <br>
+                • Group joyrides
+                <br>
+                • Social events
+                <br>
+                • Cycling adventures
+                <br>
+                • Community activities
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EVENTS PAGE
+========================= -->
+
+<section id="events" class="page">
+
+    <div class="content">
+
+        <h1>
+            OUR <span>EVENTS</span>
+        </h1>
+
+        <p>
+            Experience the excitement of being part
+            of the Kabianga Riders community.
+        </p>
+
+        <div class="events-grid">
+
+            <div class="event-card">
+
+                <h3>CYCLING TOURNAMENTS</h3>
+
+                <p>
+                    Competitive cycling activities
+                    and exciting challenges.
+                </p>
+
+            </div>
+
+            <div class="event-card">
+
+                <h3>GROUP JOYRIDES</h3>
+
+                <p>
+                    Explore new destinations with
+                    fellow cycling enthusiasts.
+                </p>
+
+            </div>
+
+            <div class="event-card">
+
+                <h3>RIDERS PARTY</h3>
+
+                <p>
+                    Social gatherings, entertainment
+                    and unforgettable memories.
+                </p>
+
+            </div>
+
+            <div class="event-card">
+
+                <h3>CYCLING ADVENTURES</h3>
+
+                <p>
+                    Discover beautiful places and
+                    experience outdoor adventures.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     GALLERY PAGE
+========================= -->
+
+<section id="gallery" class="page">
+
+    <div class="content">
+
+        <h1>
+            PHOTO <span>GALLERY</span>
+        </h1>
+
+        <p>
+            Welcome to our memories section.
+            Share photographs of rides, events,
+            tournaments and activities.
+        </p>
+
+        <div class="upload-box">
+
+            <h2>UPLOAD YOUR PHOTOGRAPHS</h2>
+
+            <p>
+                Select photographs from your device
+                and add them to the gallery.
+            </p>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/*"
+                multiple
+            >
+
+            <br>
+
+            <button class="btn"
+                    onclick="uploadPhotos()">
+
+                ADD PHOTOS
+
+            </button>
+
+        </div>
+
+        <div class="gallery-grid"
+             id="galleryGrid">
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT PAGE
+========================= -->
+
+<section id="contact" class="page">
+
+    <div class="content">
+
+        <h1>
+            CONTACT <span>US</span>
+        </h1>
+
+        <p>
+            Interested in joining our cycling community?
+            Contact us today.
+        </p>
+
+        <div class="contact-box">
+
+            <h2>KABIANGA RIDERS (UOK)</h2>
+
+            <br>
+
+            <p>
+                Email: nyaangameshack83@gmail.com
+            </p>
+
+            <p>
+                Phone: 0710467828
+            </p>
+
+            <p>
+                Location: University of Kabianga, Kenya
+            </p>
+
+            <a href="https://wa.me/254710467828"
+               target="_blank"
+               class="btn">
+
+                CHAT ON WHATSAPP
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 KABIANGA RIDERS (UOK).
+        ALL RIGHTS RESERVED.
+    </p>
+
+    <br>
+
+    <p>
+        <span>
+            RIDE TOGETHER. EXPLORE TOGETHER.
+        </span>
+    </p>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+
+}
+
+
+/* PHOTO STORAGE */
+
+let savedPhotos = [];
+
+try {
+
+    savedPhotos = JSON.parse(
+        localStorage.getItem("kabiangaPhotos") || "[]"
+    );
+
+} catch(error) {
+
+    savedPhotos = [];
+
+}
+
+
+/* DISPLAY PHOTOS */
+
+function displayPhotos() {
+
+    const gallery =
+        document.getElementById("galleryGrid");
+
+    gallery.innerHTML = "";
+
+    savedPhotos.forEach((photo, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "photo-card";
+
+        const image = document.createElement("img");
+
+        image.src = photo;
+
+        image.alt = "Kabianga Riders photograph";
+
+        const remove = document.createElement("button");
+
+        remove.className = "btn";
+
+        remove.textContent = "REMOVE PHOTO";
+
+        remove.onclick = function() {
+
+            if(confirm("Remove this photograph?")) {
+
+                savedPhotos.splice(index, 1);
+
+                if(savePhotos()) {
+
+                    displayPhotos();
+
+                }
+
+            }
+
+        };
+
+        card.appendChild(image);
+
+        card.appendChild(remove);
+
+        gallery.appendChild(card);
+
+    });
+
+}
+
+
+/* SAVE PHOTOS */
+
+function savePhotos() {
+
+    try {
+
+        localStorage.setItem(
+            "kabiangaPhotos",
+            JSON.stringify(savedPhotos)
+        );
+
+        return true;
+
+    } catch(error) {
+
+        alert(
+            "Browser storage is full. Try smaller photographs."
+        );
+
+        return false;
+
+    }
+
+}
+
+
+/* UPLOAD PHOTOS */
+
+async function uploadPhotos() {
+
+    const input =
+        document.getElementById("photoInput");
+
+    const files = Array.from(input.files);
+
+    if(files.length === 0) {
+
+        alert("Please select photographs first!");
+
+        return;
+
+    }
+
+    const newPhotos = [];
+
+    for(const file of files) {
+
+        if(!file.type.startsWith("image/")) {
+
+            continue;
+
+        }
+
+        try {
+
+            const photo = await new Promise((resolve, reject) => {
+
+                const reader = new FileReader();
+
+                reader.onload = () => resolve(reader.result);
+
+                reader.onerror = reject;
+
+                reader.readAsDataURL(file);
+
+            });
+
+            newPhotos.push(photo);
+
+        } catch(error) {
+
+            alert("One of the photographs could not be read.");
+
+            return;
+
+        }
+
+    }
+
+    if(newPhotos.length === 0) {
+
+        alert("No valid photographs were selected.");
+
+        return;
+
+    }
+
+    const oldPhotos = savedPhotos;
+
+    savedPhotos = [...oldPhotos, ...newPhotos];
+
+    if(!savePhotos()) {
+
+        savedPhotos = oldPhotos;
+
+        return;
+
+    }
+
+    displayPhotos();
+
+    input.value = "";
+
+    alert("Photographs added successfully!");
+
+}
+
+
+/* LOAD SAVED PHOTOS */
+
+displayPhotos();
+
+</script>
+
+</body>
+
+</html>
