@@ -613,35 +613,17 @@ footer span {
         </p>
 
         <div class="upload-box">
-
-            <h2>UPLOAD YOUR PHOTOGRAPHS</h2>
-
-            <p>
-                Select photographs from your device
-                and add them to the gallery.
-            </p>
-
-            <input
-                type="file"
-                id="photoInput"
-                accept="image/*"
-                multiple
-            >
-
-            <br>
-
-            <button class="btn"
-                    onclick="uploadPhotos()">
-
-                ADD PHOTOS
-
-            </button>
-
+            <h2>OUR RIDING MEMORIES</h2>
+            <p>Explore photographs from Kabianga Riders events, joyrides and adventures.</p>
+            <p style="margin-top:12px;">To add more photographs, place them in the <strong>pic</strong> folder and add their filenames to the gallery list in index.html.</p>
         </div>
 
-        <div class="gallery-grid"
-             id="galleryGrid">
-
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="photo-card"><img src="./pic/1.jpeg" alt="Kabianga Riders photograph 1" loading="lazy"></div>
+            <div class="photo-card"><img src="./pic/2.jpeg" alt="Kabianga Riders photograph 2" loading="lazy"></div>
+            <div class="photo-card"><img src="./pic/3.jpeg" alt="Kabianga Riders photograph 3" loading="lazy"></div>
+            <div class="photo-card"><img src="./pic/4.jpeg" alt="Kabianga Riders photograph 4" loading="lazy"></div>
+            <div class="photo-card"><img src="./pic/5.jpeg" alt="Kabianga Riders photograph 5" loading="lazy"></div>
         </div>
 
     </div>
@@ -724,207 +706,18 @@ footer span {
 ========================= -->
 
 <script>
-
 /* PAGE NAVIGATION */
-
 function showPage(pageId) {
-
     document.querySelectorAll(".page").forEach(page => {
-
         page.classList.remove("active");
-
     });
 
-    document.getElementById(pageId).classList.add("active");
-
-    window.scrollTo(0, 0);
-
-}
-
-
-/* PHOTO STORAGE */
-
-let savedPhotos = [];
-
-try {
-
-    savedPhotos = JSON.parse(
-        localStorage.getItem("kabiangaPhotos") || "[]"
-    );
-
-} catch(error) {
-
-    savedPhotos = [];
-
-}
-
-
-/* DISPLAY PHOTOS */
-
-function displayPhotos() {
-
-    const gallery =
-        document.getElementById("galleryGrid");
-
-    gallery.innerHTML = "";
-
-    savedPhotos.forEach((photo, index) => {
-
-        const card = document.createElement("div");
-
-        card.className = "photo-card";
-
-        const image = document.createElement("img");
-
-        image.src = photo;
-
-        image.alt = "Kabianga Riders photograph";
-
-        const remove = document.createElement("button");
-
-        remove.className = "btn";
-
-        remove.textContent = "REMOVE PHOTO";
-
-        remove.onclick = function() {
-
-            if(confirm("Remove this photograph?")) {
-
-                savedPhotos.splice(index, 1);
-
-                if(savePhotos()) {
-
-                    displayPhotos();
-
-                }
-
-            }
-
-        };
-
-        card.appendChild(image);
-
-        card.appendChild(remove);
-
-        gallery.appendChild(card);
-
-    });
-
-}
-
-
-/* SAVE PHOTOS */
-
-function savePhotos() {
-
-    try {
-
-        localStorage.setItem(
-            "kabiangaPhotos",
-            JSON.stringify(savedPhotos)
-        );
-
-        return true;
-
-    } catch(error) {
-
-        alert(
-            "Browser storage is full. Try smaller photographs."
-        );
-
-        return false;
-
+    const selectedPage = document.getElementById(pageId);
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+        window.scrollTo(0, 0);
     }
-
 }
-
-
-/* UPLOAD PHOTOS */
-
-async function uploadPhotos() {
-
-    const input =
-        document.getElementById("photoInput");
-
-    const files = Array.from(input.files);
-
-    if(files.length === 0) {
-
-        alert("Please select photographs first!");
-
-        return;
-
-    }
-
-    const newPhotos = [];
-
-    for(const file of files) {
-
-        if(!file.type.startsWith("image/")) {
-
-            continue;
-
-        }
-
-        try {
-
-            const photo = await new Promise((resolve, reject) => {
-
-                const reader = new FileReader();
-
-                reader.onload = () => resolve(reader.result);
-
-                reader.onerror = reject;
-
-                reader.readAsDataURL(file);
-
-            });
-
-            newPhotos.push(photo);
-
-        } catch(error) {
-
-            alert("One of the photographs could not be read.");
-
-            return;
-
-        }
-
-    }
-
-    if(newPhotos.length === 0) {
-
-        alert("No valid photographs were selected.");
-
-        return;
-
-    }
-
-    const oldPhotos = savedPhotos;
-
-    savedPhotos = [...oldPhotos, ...newPhotos];
-
-    if(!savePhotos()) {
-
-        savedPhotos = oldPhotos;
-
-        return;
-
-    }
-
-    displayPhotos();
-
-    input.value = "";
-
-    alert("Photographs added successfully!");
-
-}
-
-
-/* LOAD SAVED PHOTOS */
-
-displayPhotos();
-
 </script>
 
 </body>
